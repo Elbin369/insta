@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Account Was Compromised</title>
+  <!-- Google Fonts: Plus Jakarta Sans (closest to Instagram Sans) & Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Reset and Base Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #000000;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: hidden;
+    }
+
+    /* Screen container simulating mobile view */
+    .screen-container {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 24px 60px 24px;
+      background-color: #000000;
+      position: relative;
+    }
+
+    /* Top Logo Header Area */
+    .header-bar {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 0 12px 0;
+      border-bottom: 1px solid #1a1a1a;
+      margin-bottom: 16px;
+    }
+
+    /* Instagram Logo Type SVG styling */
+    .logo-svg {
+      height: 38px;
+      fill: #ffffff;
+    }
+
+    .header-img {
+      height: 38px;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Language Dropdown Selector styling */
+    .language-selector {
+      background: none;
+      border: none;
+      color: #a8a8a8;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      margin-bottom: 30px;
+      transition: color 0.15s;
+      outline: none;
+      user-select: none;
+    }
+
+    .language-selector:hover {
+      color: #ffffff;
+    }
+
+    .language-selector svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      margin-top: 1px;
+    }
+
+    /* Illustration Graphic */
+    .illustration-container {
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      width: 180px;
+      height: 180px;
+    }
+
+    .phone-shield-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .user-photo {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* Headings */
+    .headline {
+      font-size: 23px;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+      margin-bottom: 24px;
+      letter-spacing: -0.2px;
+      line-height: 1.3;
+    }
+
+    /* Content details block */
+    .info-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 34px;
+    }
+
+    .info-paragraph {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: #e0e0e0;
+      text-align: left;
+      font-weight: 400;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Accent highlights for links in text */
+    .highlight-link {
+      color: #3897f0;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .highlight-link:hover {
+      color: #0084ff;
+    }
+
+    /* Large Action button wrapper */
+    .action-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .action-button {
+      width: 100%;
+      height: 48px;
+      background-color: #3897f0;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+
+    .action-button:hover {
+      background-color: #0084ff;
+    }
+
+    .action-button:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen Content Canvas -->
+  <div class="screen-container">
+    
+    <!-- Top Logotype Header -->
+    <div class="header-bar">
+ 
+      </svg>
+       <!-- User-supplied Instagram header image. Save the attachment as 'instagram-top.png' in this folder -->
+       <img src="instaicon.jpeg" alt="Instagram" class="header-img"
+         onload="document.querySelector('.logo-svg').style.display='none'"
+         onerror="this.style.display='none'">
+    </div>
+
+    <!-- Language drop down -->
+    <button class="language-selector" id="langSelector" aria-label="Select Language">
+      English
+      <svg viewBox="0 0 24 24">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </button>
+
+    <!-- Graphic Illustration: Pixel-Perfect CSS/SVG Recreation of the Phone-Shield -->
+    <div class="illustration-container">
+      <svg id="phoneSvg" class="phone-shield-svg" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Individual linear gradients for the left and right rays to match the photo's exact colors -->
+          <linearGradient id="leftTopRay" x1="100%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#7024c4" />
+            <stop offset="100%" stop-color="#b61888" />
+          </linearGradient>
+          <linearGradient id="leftMiddleRay" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#c13584" />
+            <stop offset="100%" stop-color="#e1306c" />
+          </linearGradient>
+          <linearGradient id="leftBottomRay" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#e1306c" />
+            <stop offset="100%" stop-color="#f77737" />
+          </linearGradient>
+
+          <linearGradient id="rightTopRay" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#7024c4" />
+            <stop offset="100%" stop-color="#b61888" />
+          </linearGradient>
+          <linearGradient id="rightMiddleRay" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#c13584" />
+            <stop offset="100%" stop-color="#e1306c" />
+          </linearGradient>
+          <linearGradient id="rightBottomRay" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e1306c" />
+            <stop offset="100%" stop-color="#f77737" />
+          </linearGradient>
+
+          <!-- Master Shield gradient: purple to pink to orange -->
+          <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8a3ab9" />
+            <stop offset="50%" stop-color="#e1306c" />
+            <stop offset="100%" stop-color="#f77737" />
+          </linearGradient>
+          
+          <!-- Master Checkmark gradient matching bottom gradient flow -->
+          <linearGradient id="checkmarkGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f77737" />
+            <stop offset="100%" stop-color="#e1306c" />
+          </linearGradient>
+        </defs>
+
+        <!-- Smartphone frame: dark, thin border with screen cutout -->
+        <rect x="52" y="15" width="96" height="190" rx="18" ry="18" fill="none" stroke="#282828" stroke-width="4.5" />
+        
+        <!-- Speaker receiver slot -->
+        <line x1="88" y1="25" x2="112" y2="25" stroke="#282828" stroke-width="3" stroke-linecap="round" />
+        
+        <!-- Front Camera Lens -->
+        <circle cx="80" cy="25" r="2.2" fill="#282828" />
+
+        <!-- Security Shield in center of phone -->
+        <path d="M100,68 Q114,60 128,60 Q128,95 100,128 Q72,95 72,60 Q86,60 100,68 Z" 
+              fill="none" 
+              stroke="url(#shieldGradient)" 
+              stroke-width="4.5" 
+              stroke-linejoin="round" 
+              stroke-linecap="round" />
+        
+        <!-- Checkmark inside shield -->
+        <path d="M86,95 L96,105 L116,81" 
+              fill="none" 
+              stroke="url(#checkmarkGradient)" 
+              stroke-width="5" 
+              stroke-linecap="round" 
+              stroke-linejoin="round" />
+
+        <!-- Rays around smartphone left side -->
+        <line x1="38" y1="78" x2="20" y2="62" stroke="url(#leftTopRay)" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="34" y1="110" x2="14" y2="110" stroke="url(#leftMiddleRay)" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="38" y1="142" x2="20" y2="158" stroke="url(#leftBottomRay)" stroke-width="4.5" stroke-linecap="round" />
+
+        <!-- Rays around smartphone right side -->
+        <line x1="162" y1="78" x2="180" y2="62" stroke="url(#rightTopRay)" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="166" y1="110" x2="186" y2="110" stroke="url(#rightMiddleRay)" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="162" y1="142" x2="180" y2="158" stroke="url(#rightBottomRay)" stroke-width="4.5" stroke-linecap="round" />
+      </svg>
+      <!-- User-supplied image: save the attached picture as 'warning.jpeg' in this folder -->
+      <img src="warning.jpeg" id="userPhoto" class="user-photo" alt="Phone shield photo"
+         onload="document.getElementById('phoneSvg').style.display='none'"
+         onerror="this.style.display='none'">
+    </div>
+
+    <!-- Main Title Heading -->
+    <h1 class="headline">Your Account Was Compromised</h1>
+
+    <!-- Descriptions text block -->
+    <div class="info-block">
+      <p class="info-paragraph">
+        It looks like you shared your password with a service to help you get more likes or followers, which goes against our <a href="#" class="highlight-link">Community Standards</a>.
+      </p>
+      <p class="info-paragraph">
+        Change your password to continue using Instagram. If you share your new password with one of these services, you may get blocked from following, liking or commenting.
+      </p>
+    </div>
+
+    <!-- Action Link Button (links to our Change Password page) -->
+    <div class="action-container">
+      <a href="insta.html" class="action-button">
+        Change Password
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Interactive JavaScript logic -->
+  <script>
+    const langBtn = document.getElementById('langSelector');
+    
+    // Toggle language modal simulation on click
+    langBtn.addEventListener('click', () => {
+      alert("Language selection clicked. Real integration would load a list of supported locales.");
+    });
+  </script>
+</body>
+</html>

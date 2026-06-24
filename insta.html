@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change password</title>
+  <!-- Google Fonts for Inter styling -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Reset and Core Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #000000;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: hidden;
+    }
+
+    /* Screen container simulating mobile view */
+    .screen-container {
+      width: 100%;
+      max-width: 480px; /* Perfect width for mobile displays or centered desktop preview */
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 20px 100px 20px; /* 100px bottom padding to prevent button overlap */
+      background-color: #000000;
+    }
+
+    /* Back Arrow Button */
+    .back-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      margin-left: -8px; /* Alignment shift for clean margins */
+      margin-top: 10px;
+      margin-bottom: 16px;
+      outline: none;
+    }
+
+    .back-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Top Subtitle Metadata */
+    .subtitle-meta {
+      font-size: 14.5px;
+      color: #8e8e8e;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 400;
+    }
+
+    .subtitle-meta .bullet {
+      font-size: 8px;
+      opacity: 0.6;
+    }
+
+    /* Heading Titles */
+    .main-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+      letter-spacing: -0.4px;
+    }
+
+    /* Description Under Title */
+    .description-text {
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: #c7c7c7;
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+
+    /* Inputs Wrapper */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .input-field {
+      width: 100%;
+      background-color: #121212;
+      border: 1px solid #363636;
+      border-radius: 16px; /* Rounded corners */
+      padding: 22px 20px;
+      font-size: 15.5px;
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+
+    .input-field::placeholder {
+      color: #727277;
+      font-weight: 400;
+      opacity: 1;
+    }
+
+    .input-field:focus {
+      border-color: #555558;
+    }
+
+    /* Password visibility Show/Hide text */
+    .toggle-visibility-btn {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #0095f6;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none; /* Shown dynamically when user types */
+      padding: 5px;
+      transition: color 0.15s;
+    }
+
+    .toggle-visibility-btn:hover {
+      color: #1877f2;
+    }
+
+    /* Forgot Password Link */
+    .forgot-link-container {
+      margin-bottom: 24px;
+    }
+
+    .forgot-link {
+      color: #0095f6;
+      font-size: 14.5px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      transition: color 0.2s;
+    }
+
+    .forgot-link:hover {
+      color: #38b3ff;
+    }
+
+    /* Logout checkbox block */
+    .checkbox-container {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 30px;
+    }
+
+    .custom-checkbox-wrapper {
+      position: relative;
+      margin-top: 3px;
+      min-width: 20px;
+      height: 20px;
+    }
+
+    .hidden-checkbox {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      height: 0;
+      width: 0;
+    }
+
+    .checkmark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 20px;
+      width: 20px;
+      background-color: transparent;
+      border: 2.2px solid #555558;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .checkmark svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transform: scale(0);
+      transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .checkbox-container:hover .checkmark {
+      border-color: #8e8e93;
+    }
+
+    .hidden-checkbox:checked ~ .checkmark {
+      background-color: #0095f6;
+      border-color: #0095f6;
+    }
+
+    .hidden-checkbox:checked ~ .checkmark svg {
+      transform: scale(1);
+    }
+
+    .checkbox-label {
+      font-size: 14.5px;
+      color: #ffffff;
+      line-height: 1.45;
+      font-weight: 400;
+    }
+
+    /* Fixed Bottom Action Button Container */
+    .bottom-action-container {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: 16px 20px 24px 20px;
+      background-color: #000000;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      z-index: 10;
+    }
+
+    /* Large Action button */
+    .change-pwd-btn {
+      width: 100%;
+      height: 52px;
+      border: none;
+      border-radius: 26px;
+      background-color: #183c66; /* Muted slate blue from original image */
+      color: #688bb6; /* Dimmed text state */
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: not-allowed;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+    }
+
+    /* Enabled active state when user fills all fields */
+    .change-pwd-btn.active {
+      background-color: #0095f6;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .change-pwd-btn.active:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="screen-container">
+    
+    <button class="back-btn" id="backBtn" aria-label="Go back">
+      <svg viewBox="0 0 24 24">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+    </button>
+
+    <div class="subtitle-meta">
+      <span class="brand">Instagram</span>
+    </div>
+
+    <h1 class="main-title">Change password</h1>
+
+    <p class="description-text">
+      Your password must be at least 6 characters and should include a combination of numbers, letters and special characters (!$@%).
+    </p>
+
+    <form id="changePasswordForm" autocomplete="off" onsubmit="event.preventDefault();">
+      <div class="input-group">
+        <div class="input-wrapper">
+          <input 
+            type="password" 
+            id="currentPassword" 
+            class="input-field" 
+            placeholder="Current password (Updated 9/17/2025)"
+            autocomplete="current-password"
+            required
+          >
+          <button type="button" class="toggle-visibility-btn" data-target="currentPassword">Show</button>
+        </div>
+
+        <div class="input-wrapper">
+          <input 
+            type="password" 
+            id="newPassword" 
+            class="input-field" 
+            placeholder="New password"
+            autocomplete="new-password"
+            required
+          >
+          <button type="button" class="toggle-visibility-btn" data-target="newPassword">Show</button>
+        </div>
+
+        <div class="input-wrapper">
+          <input 
+            type="password" 
+            id="retypePassword" 
+            class="input-field" 
+            placeholder="Re-type new password"
+            autocomplete="new-password"
+            required
+          >
+          <button type="button" class="toggle-visibility-btn" data-target="retypePassword">Show</button>
+        </div>
+      </div>
+
+      <div class="forgot-link-container">
+        <a href="#" class="forgot-link" id="forgotLink">Forgot your password?</a>
+      </div>
+
+      <label class="checkbox-container">
+        <div class="custom-checkbox-wrapper">
+          <input type="checkbox" id="logoutDevices" class="hidden-checkbox">
+          <div class="checkmark">
+            <svg viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+        </div>
+        <span class="checkbox-label">Log out of other devices. Choose this if someone else used your account.</span>
+      </label>
+    </form>
+
+    <div class="bottom-action-container">
+      <button type="button" id="submitBtn" class="change-pwd-btn">
+        Change password
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    const currentPasswordInput = document.getElementById('currentPassword');
+    const newPasswordInput = document.getElementById('newPassword');
+    const retypePasswordInput = document.getElementById('retypePassword');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // Show/Hide visibility logic
+    document.querySelectorAll('.toggle-visibility-btn').forEach(button => {
+      const targetId = button.getAttribute('data-target');
+      const targetInput = document.getElementById(targetId);
+
+      targetInput.addEventListener('input', () => {
+        if (targetInput.value.length > 0) {
+          button.style.display = 'block';
+        } else {
+          button.style.display = 'none';
+        }
+      });
+
+      button.addEventListener('click', () => {
+        if (targetInput.type === 'password') {
+          targetInput.type = 'text';
+          button.textContent = 'Hide';
+        } else {
+          targetInput.type = 'password';
+          button.textContent = 'Show';
+        }
+      });
+    });
+
+    // Check input state to toggle active button color
+    function checkFormValidity() {
+      const currentVal = currentPasswordInput.value.trim();
+      const newVal = newPasswordInput.value.trim();
+      const retypeVal = retypePasswordInput.value.trim();
+
+      // If user has entered text inside all three boxes
+      if (currentVal.length > 0 && newVal.length > 0 && retypeVal.length > 0) {
+        submitBtn.classList.add('active');
+      } else {
+        submitBtn.classList.remove('active');
+      }
+    }
+
+    currentPasswordInput.addEventListener('input', checkFormValidity);
+    newPasswordInput.addEventListener('input', checkFormValidity);
+    retypePasswordInput.addEventListener('input', checkFormValidity);
+
+    // On click: if form is valid, ensure new passwords match then redirect
+    submitBtn.addEventListener('click', () => {
+      // Only proceed when button is active (all fields filled)
+      if (!submitBtn.classList.contains('active')) return;
+
+      const newVal = newPasswordInput.value.trim();
+      const retypeVal = retypePasswordInput.value.trim();
+
+      if (newVal !== retypeVal) {
+        alert('New passwords do not match.');
+        return;
+      }
+
+      if (newVal.length < 6) {
+        alert('Password must be at least 6 characters.');
+        return;
+      }
+
+      // Redirect to Instagram login page
+      window.location.href = 'https://www.instagram.com/accounts/login/?hl=en';
+    });
+  </script>
+</body>
+</html>
