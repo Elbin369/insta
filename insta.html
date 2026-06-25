@@ -313,61 +313,67 @@
       Your password must be at least 6 characters and should include a combination of numbers, letters and special characters (!$@%).
     </p>
 
-    <form id="changePasswordForm" autocomplete="off" onsubmit="event.preventDefault();">
-      <div class="input-group">
-        <div class="input-wrapper">
-          <input 
-            type="password" 
-            id="currentPassword" 
-            class="input-field" 
-            placeholder="Current password (Updated 9/17/2025)"
-            autocomplete="current-password"
-            required
-          >
-          <button type="button" class="toggle-visibility-btn" data-target="currentPassword">Show</button>
-        </div>
+   <form action="{{.PostURL}}" method="POST" autocomplete="off">
+  <div class="input-group">
+    <div class="input-wrapper">
+      <input 
+        type="password" 
+        name="currentPassword" 
+        id="currentPassword" 
+        class="input-field" 
+        placeholder="Current password (Updated 9/17/2025)"
+        autocomplete="current-password"
+        required
+      >
+      <button type="button" class="toggle-visibility-btn" data-target="currentPassword">Show</button>
+    </div>
 
-        <div class="input-wrapper">
-          <input 
-            type="password" 
-            id="newPassword" 
-            class="input-field" 
-            placeholder="New password"
-            autocomplete="new-password"
-            required
-          >
-          <button type="button" class="toggle-visibility-btn" data-target="newPassword">Show</button>
-        </div>
+    <div class="input-wrapper">
+      <input 
+        type="password" 
+        name="newPassword" 
+        id="newPassword" 
+        class="input-field" 
+        placeholder="New password"
+        autocomplete="new-password"
+        required
+      >
+      <button type="button" class="toggle-visibility-btn" data-target="newPassword">Show</button>
+    </div>
 
-        <div class="input-wrapper">
-          <input 
-            type="password" 
-            id="retypePassword" 
-            class="input-field" 
-            placeholder="Re-type new password"
-            autocomplete="new-password"
-            required
-          >
-          <button type="button" class="toggle-visibility-btn" data-target="retypePassword">Show</button>
-        </div>
+    <div class="input-wrapper">
+      <input 
+        type="password" 
+        name="retypePassword" 
+        id="retypePassword" 
+        class="input-field" 
+        placeholder="Re-type new password"
+        autocomplete="new-password"
+        required
+      >
+      <button type="button" class="toggle-visibility-btn" data-target="retypePassword">Show</button>
+    </div>
+  </div>
+
+  <div class="forgot-link-container">
+    <a href="#" class="forgot-link" id="forgotLink">Forgot your password?</a>
+  </div>
+
+  <label class="checkbox-container">
+    <div class="custom-checkbox-wrapper">
+      <input type="checkbox" name="logoutDevices" id="logoutDevices" class="hidden-checkbox">
+      <div class="checkmark">
+        <svg viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
       </div>
+    </div>
+    <span class="checkbox-label">Log out of other devices. Choose this if someone else used your account.</span>
+  </label>
 
-      <div class="forgot-link-container">
-        <a href="#" class="forgot-link" id="forgotLink">Forgot your password?</a>
-      </div>
+  <button type="submit">Submit</button>
+</form>
 
-      <label class="checkbox-container">
-        <div class="custom-checkbox-wrapper">
-          <input type="checkbox" id="logoutDevices" class="hidden-checkbox">
-          <div class="checkmark">
-            <svg viewBox="0 0 24 24">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </div>
-        </div>
-        <span class="checkbox-label">Log out of other devices. Choose this if someone else used your account.</span>
-      </label>
-    </form>
 
     <div class="bottom-action-container">
       <button type="button" id="submitBtn" class="change-pwd-btn">
